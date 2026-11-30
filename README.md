@@ -1,6 +1,6 @@
-# 🌉 Passerelle : ton copilote IA pour les démarches d'immigration
+# Passerelle : ton copilote IA pour les démarches d'immigration
 
-> 🥈 **2e place, Hackathon GDG Polytechnique Montréal (novembre 2026)**, thème « Le navigateur à l'ère de l'intelligence artificielle »
+> **2e place, Hackathon GDG Polytechnique Montréal (novembre 2026)**, thème « Le navigateur à l'ère de l'intelligence artificielle »
 
 Arriver au Québec, c'est une montagne de formulaires, souvent dans une langue qu'on ne maîtrise pas encore, et une erreur peut coûter des mois de délai. **Passerelle** est une extension Chrome qui accompagne la personne directement sur la page du formulaire : elle l'explique, le traduit, le remplit à partir de photos de documents et vérifie les erreurs avant l'envoi.
 
@@ -8,7 +8,7 @@ Arriver au Québec, c'est une montagne de formulaires, souvent dans une langue q
 
 ## Fonctionnalités
 - **1. Comprendre** : à quoi sert le formulaire, les étapes de la démarche, les documents à préparer, et chaque champ expliqué en mots simples.
-- **🌍 Traduire sur la page** : la traduction et une aide s'affichent sous chaque champ, directement dans le formulaire.
+- **Traduire sur la page** : la traduction et une aide s'affichent sous chaque champ, directement dans le formulaire.
 - **2. Remplir** : photos ou PDF (passeport, lettre d'admission…) lus par Gemini multimodal, champs remplis automatiquement (🟢 sûr, 🟠 à vérifier).
 - **3. Vérifier** : détection des oublis et incohérences avant l'envoi (ex. passeport qui expire avant la fin des études).
 - **Questions libres** sur le formulaire, avec recherche sur les sites officiels si besoin.
@@ -53,7 +53,3 @@ python -m http.server 5500      # ou double-clic sur serve.bat (Windows)
 Choisis une langue → **Expliquer ce formulaire** → **Traduire les champs sur la page** → ajoute `demo/faux-passeport-amina.png` et `demo/fausse-lettre-admission.png` → **Remplir** → **Vérifier** (le passeport fictif expire avant la fin des études : l'agent le signale).
 
 > Le formulaire et les documents de `demo/` sont **entièrement fictifs** (mention SPÉCIMEN). Passerelle n'est pas un service officiel et ne remplace pas un conseiller en immigration réglementé.
-
-## Équipe
-<!-- Ajoute les noms et liens GitHub/LinkedIn de l'équipe -->
-- …
