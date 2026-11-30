@@ -59,7 +59,7 @@ $("reset").addEventListener("click", async () => {
   currentCtrl?.abort();
   adkSessionId = null; lastForm = null; files = []; done.clear();
   $("extra").value = "";
-  renderFiles(); chat.innerHTML = ""; goStep(1); welcome(); refreshStatus();
+  renderFiles(); chat.innerHTML = ""; goStep(1); welcome(); translateWelcome(); refreshStatus();
   // Retire contours, badges et traductions ajoutés sur la page (les valeurs saisies restent)
   try {
     const tab = await activeTab();
@@ -692,7 +692,7 @@ const WELCOME = {
 let welcomeEl = null, welcomeFr = "";
 
 function translateWelcome() {
-  if (!welcomeEl) {
+  if (!welcomeEl || !welcomeEl.isConnected) {
     welcomeEl = [...document.querySelectorAll(".msg, #chat > *")].find((m) => m.textContent.includes("Je suis"));
     if (!welcomeEl) return;
     welcomeFr = welcomeEl.innerHTML;

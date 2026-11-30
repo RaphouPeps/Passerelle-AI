@@ -1,94 +1,59 @@
-# Research Copilot : starter pour le hackathon GDG
+# 🌉 Passerelle : ton copilote IA pour les démarches d'immigration
 
-Extension Chrome (panneau latéral) qui accompagne tes recherches, avec deux moteurs :
+> 🥈 **2e place, Hackathon GDG Polytechnique Montréal (novembre 2026)**, thème « Le navigateur à l'ère de l'intelligence artificielle »
 
-| Moteur | Où ça tourne | Forces |
-|---|---|---|
-| **Agent ADK** | `adk api_server` en local ou sur Cloud Run | Gemini complet, recherche Google, outils, raisonnement en plusieurs étapes |
-| **Gemini Nano** | Directement dans Chrome (Prompt API) | Gratuit, instantané, privé, fonctionne hors ligne |
+Arriver au Québec, c'est une montagne de formulaires, souvent dans une langue qu'on ne maîtrise pas encore, et une erreur peut coûter des mois de délai. **Passerelle** est une extension Chrome qui accompagne la personne directement sur la page du formulaire : elle l'explique, le traduit, le remplit à partir de photos de documents et vérifie les erreurs avant l'envoi.
 
-Si l'agent ne répond pas, l'extension **bascule automatiquement sur Nano**.
+<!-- Ajoute ici une capture ou un GIF de la démo : ![Démo](docs/demo.gif) -->
+
+## Fonctionnalités
+- **1. Comprendre** : à quoi sert le formulaire, les étapes de la démarche, les documents à préparer, et chaque champ expliqué en mots simples.
+- **🌍 Traduire sur la page** : la traduction et une aide s'affichent sous chaque champ, directement dans le formulaire.
+- **2. Remplir** : photos ou PDF (passeport, lettre d'admission…) lus par Gemini multimodal, champs remplis automatiquement (🟢 sûr, 🟠 à vérifier).
+- **3. Vérifier** : détection des oublis et incohérences avant l'envoi (ex. passeport qui expire avant la fin des études).
+- **Questions libres** sur le formulaire, avec recherche sur les sites officiels si besoin.
+- **Interface multilingue** (français, anglais, arabe, espagnol…) et clic droit « Expliquer avec Passerelle » sur n'importe quel texte.
+
+**L'humain garde le contrôle** : Passerelle ne coche jamais les déclarations et ne soumet jamais le formulaire à la place de la personne.
+
+## Technologies
+- **Extension Chrome** (Manifest V3, panneau latéral, `chrome.scripting`)
+- **Google ADK** (Agent Development Kit) : agent principal + sous-agent de recherche web
+- **Gemini sur Vertex AI** (Google Cloud) : compréhension, traduction, lecture multimodale des documents
+- **Grounding Google Search** pour les informations officielles à jour
 
 ```
-extension/            Extension Chrome MV3
-  manifest.json
-  background.js       Ouvre le side panel + menu clic droit « Vérifier avec Research Copilot »
-  sidepanel.html/css/js   Interface, extraction des pages, appels Nano / ADK
-agent/
-  research_agent/     Agent ADK (root_agent + sous-agent google_search + outil format_citation)
+extension/   Extension Chrome (panneau latéral, extraction et remplissage des formulaires)
+agent/       Agent ADK (Python)
+demo/        Formulaire de démonstration et documents fictifs
 ```
 
-## Fonctionnalités déjà en place
-- Questions sur la **page active** ou sur **tous les onglets** de la fenêtre
-- Boutons rapides : Résumer · Comparer les sources · Contradictions · Prochaines pistes
-- Citations `[n]` cliquables qui ouvrent la source + liste des sources web (grounding Google Search)
-- Clic droit sur un texte sélectionné → **vérification de faits**
-- Réglages (URL de l'agent, nom de l'app) enregistrés dans `chrome.storage`
-
----
-
-## 1. Lancer l'agent ADK (5 min)
+## Lancer le projet
+**Prérequis :** Python 3.10+, Google Chrome, un projet Google Cloud avec Vertex AI (ou une clé API AI Studio).
 
 ```bash
+# 1. Agent
 cd agent
 python -m venv .venv
-source .venv/bin/activate          # Windows : .venv\Scripts\activate
+.venv\Scripts\activate          # macOS/Linux : source .venv/bin/activate
 pip install -r requirements.txt
-cp research_agent/.env.example research_agent/.env   # puis colle ta clé API
-adk web                            # test dans le navigateur : http://localhost:8000
+cp research_agent/.env.example research_agent/.env   # puis remplis-le
+gcloud auth application-default login                # si Vertex AI
+adk api_server --allow_origins="*" .
+
+# 2. Formulaire de démo (autre terminal)
+cd demo
+python -m http.server 5500      # ou double-clic sur serve.bat (Windows)
 ```
 
-Quand l'agent répond bien dans `adk web`, arrête-le (Ctrl+C) et lance l'API pour l'extension :
+3. Dans `chrome://extensions`, active le **mode développeur**, puis **Charger l'extension non empaquetée** et choisis le dossier `extension/`.
+4. Ouvre http://localhost:5500/caq-demo.html, puis le panneau Passerelle.
 
-```bash
-adk api_server                     # http://localhost:8000
-```
+## Scénario de démo
+Choisis une langue → **Expliquer ce formulaire** → **Traduire les champs sur la page** → ajoute `demo/faux-passeport-amina.png` et `demo/fausse-lettre-admission.png` → **Remplir** → **Vérifier** (le passeport fictif expire avant la fin des études : l'agent le signale).
 
-Test rapide sans l'extension :
-```bash
-curl http://localhost:8000/list-apps          # doit afficher ["research_agent"]
-```
+> Le formulaire et les documents de `demo/` sont **entièrement fictifs** (mention SPÉCIMEN). Passerelle n'est pas un service officiel et ne remplace pas un conseiller en immigration réglementé.
 
-## 2. Charger l'extension (2 min)
-1. `chrome://extensions` → active le **Mode développeur**
-2. **Charger l'extension non empaquetée** → choisis le dossier `extension/`
-3. Épingle l'icône, puis clique dessus : le panneau s'ouvre
-4. Le statut en haut doit indiquer « Agent connecté »
-
-Après chaque modification du code : bouton ⟳ sur la carte de l'extension, puis ferme et rouvre le panneau.
-Pour déboguer le panneau : clic droit dans le panneau → Inspecter.
-
-## 3. Préparer Gemini Nano (à faire ce soir, le téléchargement est lourd)
-1. Chrome à jour (138 ou plus) : `chrome://settings/help`
-2. Ouvre `chrome://on-device-internals` et regarde l'état du modèle
-3. Dans le panneau, choisis le moteur **Gemini Nano** et envoie une question : ça lance le téléchargement (la progression s'affiche dans le statut)
-4. Vérifie dans la console du panneau : `await LanguageModel.availability()` doit renvoyer `"available"`
-
-> Nano demande une machine assez puissante (GPU ou bon CPU, beaucoup d'espace disque libre). S'il affiche `unavailable`, ce n'est pas grave : l'agent ADK fait tout le travail.
-
-## 4. (Optionnel) Déployer l'agent sur Cloud Run
-```bash
-gcloud auth login
-gcloud config set project TON_PROJET
-cd agent
-adk deploy cloud_run --project TON_PROJET --region us-central1 ./research_agent
-```
-(Vérifie les options exactes avec `adk deploy cloud_run --help`.) Ensuite, dans le panneau : **Réglages → URL de l'agent** → colle l'URL `https://….run.app` → Enregistrer.
-⚠️ Ne publie jamais le fichier `.env` sur GitHub.
-
----
-
-## Où modifier quoi demain
-| Tu veux… | Fichier |
-|---|---|
-| Changer le comportement de l'agent | `agent/research_agent/agent.py` → `instruction` |
-| Ajouter un outil (API externe, calcul…) | `agent.py` : une fonction Python avec une docstring claire, ajoutée à `tools=[...]` |
-| Ajouter un bouton rapide | `sidepanel.html` (`data-preset`) + `PRESETS` dans `sidepanel.js` |
-| Changer ce qui est extrait des pages | `extractPage()` dans `sidepanel.js` |
-| Changer le prompt système de Nano | `SYSTEM_PROMPT` dans `sidepanel.js` |
-
-## Pièges connus
-- Les pages `chrome://`, le Chrome Web Store et les PDF ne peuvent pas être lus par `executeScript` : ils sont ignorés.
-- `LanguageModel` n'existe pas dans le service worker : utilise-le dans le panneau.
-- L'outil `google_search` d'ADK ne se combine pas avec d'autres outils dans le même agent : c'est pour ça qu'il est isolé dans le sous-agent `web_researcher`.
-- Le contexte de Nano est petit : le texte est tronqué à environ 6000 caractères au total.
+## Équipe
+<!-- Ajoute les noms et liens GitHub/LinkedIn de l'équipe -->
+- …
