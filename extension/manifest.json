@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Passerelle",
+  "version": "0.1.0",
+  "description": "Copilote IA qui t'aide à comprendre et remplir les formulaires d'immigration, dans ta langue.",
+  "action": {
+    "default_title": "Ouvrir Passerelle"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "tabs",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://localhost:8000/*",
+    "https://*.run.app/*"
+  ],
+  "minimum_chrome_version": "138"
+}

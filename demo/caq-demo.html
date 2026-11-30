@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Demande de certificat d'acceptation (études) — DÉMO</title>
+<style>
+  body { margin: 0; font: 15px/1.5 Arial, sans-serif; background: #eef1f5; color: #1b1b1b; }
+  .demo { background: #fff3cd; color: #664d03; text-align: center; padding: 8px; font-weight: bold; border-bottom: 1px solid #e0c97a; }
+  header { background: #1f3b63; color: #fff; padding: 18px 32px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+  main { max-width: 860px; margin: 24px auto; background: #fff; padding: 24px 32px 32px; border: 1px solid #cfd6df; }
+  .intro { background: #f4f7fb; border-left: 4px solid #1f3b63; padding: 10px 14px; font-size: 14px; }
+  fieldset { border: 1px solid #cfd6df; margin: 22px 0; padding: 14px 18px 18px; }
+  legend { font-weight: bold; color: #1f3b63; padding: 0 6px; font-size: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 3px; }
+  .req::after { content: " *"; color: #c00; }
+  .hint { font-size: 12px; color: #555; font-weight: normal; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select, textarea {
+    width: 100%; box-sizing: border-box; padding: 7px 8px; border: 1px solid #8a96a3; font: inherit; background: #fff; }
+  .radios label { display: inline-block; font-weight: normal; margin-right: 18px; }
+  .decl { font-weight: normal; display: flex; gap: 8px; align-items: flex-start; }
+  button { background: #1f3b63; color: #fff; border: none; padding: 10px 22px; font-size: 15px; cursor: pointer; }
+  #result { margin-top: 14px; font-weight: bold; color: #1f6b2e; }
+</style>
+</head>
+<body>
+<div class="demo">⚠️ FORMULAIRE DE DÉMONSTRATION : projet de hackathon, non officiel. Ne saisissez aucune donnée réelle.</div>
+<header>
+  <h1>Demande de certificat d'acceptation pour études (CAQ)</h1>
+  <p>Formulaire fictif inspiré des démarches d'immigration temporaire pour études au Québec</p>
+</header>
+<main>
+  <p class="intro">Ce formulaire permet à une personne étrangère admise dans un établissement d'enseignement du Québec de demander l'autorisation d'y étudier. Remplissez toutes les sections. Les champs marqués d'un astérisque (*) sont obligatoires. Préparez votre passeport, votre lettre d'admission et une preuve de capacité financière.</p>
+
+  <form id="caq" onsubmit="event.preventDefault(); document.getElementById('result').textContent = 'Demande enregistrée (démonstration, rien n\'a été envoyé).';">
+    <fieldset>
+      <legend>Section 1 : Identité du demandeur</legend>
+      <div class="grid">
+        <div><label for="nom" class="req">Nom de famille</label><input type="text" id="nom" name="nom" required /></div>
+        <div><label for="prenoms" class="req">Prénom(s)</label><input type="text" id="prenoms" name="prenoms" required /></div>
+        <div><label for="ddn" class="req">Date de naissance</label><input type="date" id="ddn" name="ddn" required /></div>
+        <div>
+          <label class="req">Sexe <span class="hint">(tel qu'inscrit au passeport)</span></label>
+          <div class="radios">
+            <label><input type="radio" name="sexe" value="F" required /> Féminin</label>
+            <label><input type="radio" name="sexe" value="M" /> Masculin</label>
+            <label><input type="radio" name="sexe" value="X" /> Autre / X</label>
+          </div>
+        </div>
+        <div><label for="lieu_naissance" class="req">Ville de naissance</label><input type="text" id="lieu_naissance" name="lieu_naissance" required /></div>
+        <div>
+          <label for="pays_naissance" class="req">Pays de naissance</label>
+          <select id="pays_naissance" name="pays_naissance" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="DZ">Algérie</option><option value="MA">Maroc</option><option value="TN">Tunisie</option>
+            <option value="FR">France</option><option value="SN">Sénégal</option><option value="CI">Côte d'Ivoire</option>
+            <option value="CM">Cameroun</option><option value="LB">Liban</option><option value="MX">Mexique</option>
+            <option value="CO">Colombie</option><option value="BR">Brésil</option><option value="CN">Chine</option>
+            <option value="IN">Inde</option><option value="VN">Viêt Nam</option><option value="AE">Émirats arabes unis</option>
+          </select>
+        </div>
+        <div>
+          <label for="citoyennete" class="req">Pays de citoyenneté</label>
+          <select id="citoyennete" name="citoyennete" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="DZ">Algérie</option><option value="MA">Maroc</option><option value="TN">Tunisie</option>
+            <option value="FR">France</option><option value="SN">Sénégal</option><option value="CI">Côte d'Ivoire</option>
+            <option value="CM">Cameroun</option><option value="LB">Liban</option><option value="MX">Mexique</option>
+            <option value="CO">Colombie</option><option value="BR">Brésil</option><option value="CN">Chine</option>
+            <option value="IN">Inde</option><option value="VN">Viêt Nam</option><option value="AE">Émirats arabes unis</option>
+          </select>
+        </div>
+        <div>
+          <label for="etat_civil" class="req">État civil</label>
+          <select id="etat_civil" name="etat_civil" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="celibataire">Célibataire</option><option value="marie">Marié(e)</option>
+            <option value="conjoint_fait">Conjoint(e) de fait</option><option value="divorce">Divorcé(e)</option><option value="veuf">Veuf / veuve</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 2 : Document de voyage</legend>
+      <div class="grid">
+        <div><label for="no_passeport" class="req">Numéro du passeport</label><input type="text" id="no_passeport" name="no_passeport" required /></div>
+        <div>
+          <label for="pays_delivrance" class="req">Pays de délivrance</label>
+          <select id="pays_delivrance" name="pays_delivrance" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="DZ">Algérie</option><option value="MA">Maroc</option><option value="TN">Tunisie</option>
+            <option value="FR">France</option><option value="SN">Sénégal</option><option value="CI">Côte d'Ivoire</option>
+            <option value="CM">Cameroun</option><option value="LB">Liban</option><option value="MX">Mexique</option>
+            <option value="CO">Colombie</option><option value="BR">Brésil</option><option value="CN">Chine</option>
+            <option value="IN">Inde</option><option value="VN">Viêt Nam</option><option value="AE">Émirats arabes unis</option>
+          </select>
+        </div>
+        <div><label for="date_delivrance" class="req">Date de délivrance</label><input type="date" id="date_delivrance" name="date_delivrance" required /></div>
+        <div><label for="date_expiration" class="req">Date d'expiration</label><input type="date" id="date_expiration" name="date_expiration" required /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 3 : Projet d'études au Québec</legend>
+      <div class="grid">
+        <div class="full"><label for="etablissement" class="req">Nom de l'établissement d'enseignement</label><input type="text" id="etablissement" name="etablissement" required /></div>
+        <div><label for="programme" class="req">Programme d'études</label><input type="text" id="programme" name="programme" required /></div>
+        <div>
+          <label for="niveau" class="req">Niveau d'études</label>
+          <select id="niveau" name="niveau" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="secondaire">Secondaire</option><option value="collegial">Collégial (cégep)</option>
+            <option value="baccalaureat">Universitaire 1er cycle (baccalauréat)</option>
+            <option value="maitrise">Universitaire 2e cycle (maîtrise)</option><option value="doctorat">Universitaire 3e cycle (doctorat)</option>
+          </select>
+        </div>
+        <div><label for="no_dossier" class="req">Numéro de dossier d'admission <span class="hint">(lettre d'admission)</span></label><input type="text" id="no_dossier" name="no_dossier" required /></div>
+        <div><label for="date_debut" class="req">Date de début des études</label><input type="date" id="date_debut" name="date_debut" required /></div>
+        <div><label for="date_fin" class="req">Date de fin prévue des études</label><input type="date" id="date_fin" name="date_fin" required /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 4 : Capacité financière</legend>
+      <div class="grid">
+        <div><label for="fonds" class="req">Montant disponible pour la 1re année (CAD)</label><input type="number" id="fonds" name="fonds" min="0" required /></div>
+        <div>
+          <label for="source_fonds" class="req">Principale source des fonds</label>
+          <select id="source_fonds" name="source_fonds" required>
+            <option value="">-- Sélectionnez --</option>
+            <option value="personnel">Économies personnelles</option><option value="parents">Parents / famille</option>
+            <option value="bourse">Bourse d'études</option><option value="pret">Prêt bancaire</option><option value="autre">Autre</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 5 : Coordonnées</legend>
+      <div class="grid">
+        <div class="full"><label for="adresse" class="req">Adresse de résidence actuelle</label><textarea id="adresse" name="adresse" rows="2" required></textarea></div>
+        <div><label for="courriel" class="req">Courriel</label><input type="email" id="courriel" name="courriel" required /></div>
+        <div><label for="telephone" class="req">Téléphone <span class="hint">(avec indicatif du pays)</span></label><input type="tel" id="telephone" name="telephone" required /></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Section 6 : Déclaration</legend>
+      <label class="decl"><input type="checkbox" id="declaration" name="declaration" required />
+        Je déclare que les renseignements fournis sont exacts et complets. Je comprends qu'une fausse déclaration peut entraîner le refus de ma demande.</label>
+    </fieldset>
+
+    <button type="submit">Soumettre la demande</button>
+    <div id="result"></div>
+  </form>
+</main>
+</body>
+</html>

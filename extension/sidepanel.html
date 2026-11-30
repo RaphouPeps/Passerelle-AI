@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Passerelle</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🌉</div>
+      <div>
+        <h1>Passerelle</h1>
+        <p class="tagline">Ton copilote pour les démarches</p>
+      </div>
+    </div>
+    <label class="lang" title="Langue des explications">
+      <span aria-hidden="true">🌐</span>
+      <select id="lang" aria-label="Langue">
+        <option value="français">Français</option>
+        <option value="English">English</option>
+        <option value="العربية (arabe)">العربية</option>
+        <option value="español">Español</option>
+        <option value="português">Português</option>
+        <option value="中文 (chinois simplifié)">中文</option>
+        <option value="Tiếng Việt (vietnamien)">Tiếng Việt</option>
+        <option value="فارسی (persan)">فارسی</option>
+        <option value="Kreyòl ayisyen (créole haïtien)">Kreyòl</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="status" class="status"><span class="sdot"></span><span id="statusText">…</span></div>
+
+  <!-- Parcours en 3 étapes -->
+  <nav class="stepper" aria-label="Étapes">
+    <button class="step" data-step="1"><span class="num">1</span><span class="lbl">Comprendre</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="2"><span class="num">2</span><span class="lbl">Remplir</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="3"><span class="num">3</span><span class="lbl">Vérifier</span></button>
+  </nav>
+
+  <section class="panel" data-panel="1">
+    <p class="hint">Je lis le formulaire ouvert et je t'explique, en mots simples, à quoi il sert, les étapes et les documents à préparer.</p>
+    <button id="btnAnalyse" class="primary">Expliquer ce formulaire</button>
+    <button id="btnTranslate" class="secondary">🌍 Traduire les champs sur la page</button>
+  </section>
+
+  <section class="panel" data-panel="2" hidden>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Ajouter des documents">
+      <div class="drop-ico" aria-hidden="true">📄</div>
+      <div><strong>Dépose tes documents ici</strong><br /><span class="muted">ou clique pour choisir · passeport, lettre d'admission… (photos ou PDF)</span></div>
+      <input id="files" type="file" accept="image/*,application/pdf" multiple hidden />
+    </div>
+    <div id="fileList" class="thumbs"></div>
+    <details class="extra">
+      <summary>Ajouter des infos en texte (optionnel)</summary>
+      <textarea id="extra" rows="2" placeholder="Courriel, téléphone, adresse…"></textarea>
+    </details>
+    <button id="btnFill" class="primary">Remplir avec mes documents</button>
+    <p class="fine">🔒 Tes documents ne sont envoyés à Gemini que quand tu cliques. Je ne coche jamais les déclarations à ta place.</p>
+  </section>
+
+  <section class="panel" data-panel="3" hidden>
+    <p class="hint">Je relis tout avant l'envoi : champs vides, dates incohérentes, formats invalides. Clique sur un champ en gras pour y aller.</p>
+    <button id="btnVerify" class="primary">Vérifier avant d'envoyer</button>
+  </section>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <form id="form">
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="Pose une question sur le formulaire…"></textarea>
+      <button type="submit" id="send" class="send" title="Envoyer (Ctrl+Entrée)" aria-label="Envoyer">➤</button>
+    </div>
+    <div class="row foot">
+      <button type="button" id="reset" class="link">↺ Recommencer</button>
+      <details class="settings">
+        <summary>⚙ Réglages</summary>
+        <div class="settings-body">
+          <label>URL de l'agent ADK <input id="backendUrl" type="url" placeholder="http://localhost:8000" /></label>
+          <label>Nom de l'app ADK <input id="appName" type="text" placeholder="research_agent" /></label>
+          <button type="button" id="saveSettings" class="ghost">Enregistrer</button>
+        </div>
+      </details>
+    </div>
+  </form>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>
