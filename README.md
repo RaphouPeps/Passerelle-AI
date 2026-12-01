@@ -4,8 +4,6 @@
 
 Arriver au Québec, c'est une montagne de formulaires, souvent dans une langue qu'on ne maîtrise pas encore, et une erreur peut coûter des mois de délai. **Passerelle** est une extension Chrome qui accompagne la personne directement sur la page du formulaire : elle l'explique, le traduit, le remplit à partir de photos de documents et vérifie les erreurs avant l'envoi.
 
-<!-- Ajoute ici une capture ou un GIF de la démo : ![Démo](docs/demo.gif) -->
-
 ## Fonctionnalités
 - **1. Comprendre** : à quoi sert le formulaire, les étapes de la démarche, les documents à préparer, et chaque champ expliqué en mots simples.
 - **Traduire sur la page** : la traduction et une aide s'affichent sous chaque champ, directement dans le formulaire.
